@@ -13,8 +13,8 @@ async function tryModel(model, apiKey, question, fastMode) {
     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
     contents: [{ role: 'user', parts: [{ text: question }] }],
     generationConfig: fastMode
-      ? { maxOutputTokens: 400, temperature: 0.5, thinkingConfig: { thinkingBudget: 0 } }
-      : { maxOutputTokens: 400, temperature: 0.5 }
+      ? { maxOutputTokens: 2048, temperature: 0.5, thinkingConfig: { thinkingBudget: 0 } }
+      : { maxOutputTokens: 2048, temperature: 0.5 }
   };
   const resp = await fetch(url, {
     method: 'POST',
